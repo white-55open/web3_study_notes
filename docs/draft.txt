@@ -1,0 +1,95 @@
+安装code－server
+curl -fsSL https://code-server.dev/install.sh | sh
+查看版本
+code-server --version
+作为服务后端启动  
+sudo systemctl start code-server@$USER
+设置开机启动并启动
+sudo systemctl enable --now code-server@$USER
+停止服务
+sudo systemctl stop code-server@$USER
+查看状态
+systemctl status code-server@$USER
+安装vim工具
+sudo apt install vim -y
+重启服务
+sudo systemctl restart code-server@$USER
+安装nginx
+sudo apt install nginx -y
+编辑并新增一个nginx配置
+sudo vim /etc/nginx/sites-available/code-server
+配置nginx配置文件的软链接
+sudo ln -s /etc/nginx/sites-available/code-server /etc/nginx/sites-enabled/
+启动nginx
+sudo systemctl restart nginx
+查看nginx的状态
+systemctl status nginx
+查看服务状态
+curl 127.0.0.1:8080
+curl 127.0.0.1:80
+nginx语法检查
+sudo nginx -t
+重新加载
+sudo systemctl reload nginx
+
+
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080/;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # WebSocket 必须
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        # 防止路径错误
+        proxy_http_version 1.1;
+    }
+}
+
+安装git
+sudo apt install -y git
+安装openjdk21
+sudo apt install -y openjdk-21-jdk
+安装maven
+sudo apt install -y maven
+配置git用户信息
+git config --global user.name "116"
+git config --global user.email "116@qq.com"
+
+
+maven快速创建一个app
+mvn archetype:generate -DgroupId=com.example -DartifactId=my-app -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+
+maven执行编译，指定具体项目
+mvn compile -f "/home/thatsnnnothings/my-app/pom.xml"
+
+安装mysql
+sudo apt install mysql-server -y
+查看mysql服务状态
+sudo systemctl status mysql
+设置开机自启
+sudo systemctl enable mysql
+初始化安全配置
+sudo mysql_secure_installation
+进入mysql，然后创建一个开发账户
+sudo mysql
+CREATE USER 'dev'@'%' IDENTIFIED BY 'test1234+';
+GRANT ALL PRIVILEGES ON *.* TO 'dev'@'%';
+
+
+配置github
+ssh-keygen -t ed25519 -C "xxx"
+git config --global user.name "xxx"
+git config --global user.email "xxx"
+
+精度18，100万
+1000000    000000000000000000
+1000000000000000000000000
